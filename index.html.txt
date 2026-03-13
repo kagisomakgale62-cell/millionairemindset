@@ -1,0 +1,980 @@
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--darker);
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+    
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .text-gold { color: var(--gold); }
+    .bg-gold { background-color: var(--gold); }
+    .border-gold { border-color: var(--gold); }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 50%, #D4AF37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .premium-border {
+        position: relative;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+        border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+    
+    .btn-primary:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+    
+    .input-field {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+        outline: none;
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+    
+    .loading-spinner {
+        border: 3px solid rgba(255,255,255,0.1);
+        border-left-color: var(--gold);
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    .page-section {
+        display: none;
+        min-height: 100vh;
+    }
+    
+    .page-section.active {
+        display: block;
+    }
+    
+    .checkmark {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: block;
+        stroke-width: 2;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        margin: 0 auto;
+        box-shadow: inset 0px 0px 0px #D4AF37;
+        animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+    }
+    
+    .checkmark-circle {
+        stroke-dasharray: 166;
+        stroke-dashoffset: 166;
+        stroke-width: 2;
+        stroke-miterlimit: 10;
+        stroke: #D4AF37;
+        fill: none;
+        animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+    
+    .checkmark-check {
+        transform-origin: 50% 50%;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+    }
+    
+    @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+    @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+    @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 50px #D4AF37; } }
+    
+    .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    
+    .marquee-content {
+        display: inline-block;
+        animation: marquee 20s linear infinite;
+    }
+    
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    
+    .floating {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .sticky-nav {
+        backdrop-filter: blur(20px);
+        background: rgba(5, 5, 5, 0.9);
+    }
+    
+    .chapter-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .chapter-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(212, 175, 55, 0.5);
+    }
+    
+    .file-card {
+        transition: all 0.3s ease;
+    }
+    
+    .file-card:hover {
+        transform: translateX(10px);
+        border-color: rgba(212, 175, 55, 0.5);
+    }
+    
+    .pulse-ring {
+        position: absolute;
+        border-radius: 50%;
+        animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    
+    @keyframes pulse-ring {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    
+    .grid-pattern {
+        background-image: radial-gradient(circle at 1px 1px, rgba(212, 175, 55, 0.15) 1px, transparent 0);
+        background-size: 40px 40px;
+    }
+</style>
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 sticky-nav border-b border-white/10 transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('landing')">
+                <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center">
+                    <span class="text-black font-bold text-xl">M</span>
+                </div>
+                <span class="font-serif text-xl font-bold text-white tracking-wider">MILLIONAIRE<span class="text-gold">MINDSET</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 text-sm text-gray-400">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Secure Checkout</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE 1: LANDING PAGE -->
+<section id="landing" class="page-section active pt-20">
+    
+    <!-- Hero -->
+    <div class="relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-yellow-500/10 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-yellow-600/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center py-20">
+            <div class="space-y-8 text-center lg:text-left">
+                <div class="inline-block px-4 py-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 text-gold text-sm font-semibold tracking-wider uppercase">
+                    Premium Digital Blueprint
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
+                    Escape the <span class="gradient-text italic">9-5 Matrix</span> & Build Your $10K/Month Empire
+                </h1>
+                
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    The exact step-by-step system used by 2,000+ students to generate consistent 5-figure monthly income through digital products, affiliate marketing, and viral content strategies.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button onclick="showPage('checkout')" class="btn-primary px-8 py-4 rounded-full text-black font-bold text-lg uppercase tracking-wider flex items-center justify-center gap-2">
+                        <span>Get The Blueprint Now</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Instant Digital Delivery</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 justify-center lg:justify-start pt-4">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/150?img=1" class="w-10 h-10 rounded-full border-2 border-black" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=2" class="w-10 h-10 rounded-full border-2 border-black" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=3" class="w-10 h-10 rounded-full border-2 border-black" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=4" class="w-10 h-10 rounded-full border-2 border-black" alt="User">
+                    </div>
+                    <div class="text-sm text-gray-400">
+                        <span class="text-white font-semibold">2,000+</span> entrepreneurs enrolled
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative floating">
+                <div class="relative w-full max-w-md mx-auto aspect-[3/4] premium-border rounded-2xl p-2">
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-transparent rounded-2xl"></div>
+                    <div class="w-full h-full bg-gradient-to-br from-gray-900 to-black rounded-xl flex flex-col items-center justify-center p-8 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-400 via-yellow-600 to-yellow-400"></div>
+                        
+                        <div class="text-center z-10 space-y-4">
+                            <div class="w-20 h-20 mx-auto bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mb-6 shadow-2xl">
+                                <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="font-serif text-4xl font-bold text-white leading-tight">MILLIONAIRE<br><span class="text-gold">MINDSET</span></h2>
+                            <div class="h-px w-24 bg-gradient-to-r from-transparent via-yellow-500 to-transparent mx-auto"></div>
+                            <p class="text-gray-400 text-lg">The $10,000/Month<br>Online Income Master Blueprint</p>
+                            <div class="mt-8 inline-block px-4 py-2 border border-yellow-500/50 rounded-full text-yellow-500 text-sm font-semibold">
+                                40+ Pages • Premium Guide
+                            </div>
+                        </div>
+                        
+                        <div class="absolute bottom-4 right-4 w-24 h-24 border-r-2 border-b-2 border-yellow-500/30 rounded-br-3xl"></div>
+                        <div class="absolute top-4 left-4 w-24 h-24 border-l-2 border-t-2 border-yellow-500/30 rounded-tl-3xl"></div>
+                    </div>
+                </div>
+                
+                <div class="absolute -top-4 -right-4 bg-red-600 text-white px-4 py-2 rounded-full font-bold text-sm transform rotate-12 shadow-lg animate-bounce">
+                    60% OFF TODAY
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <div class="bg-yellow-500/5 border-y border-yellow-500/10 py-4 overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content text-gray-500 text-sm font-medium tracking-widest uppercase">
+                <span class="mx-8">✦ Step-by-Step System</span>
+                <span class="mx-8">✦ Beginner Friendly</span>
+                <span class="mx-8">✦ Proven Strategies</span>
+                <span class="mx-8">✦ Actionable Templates</span>
+                <span class="mx-8">✦ Viral Scripts Included</span>
+                <span class="mx-8">✦ Scaling Framework</span>
+                <span class="mx-8">✦ Step-by-Step System</span>
+                <span class="mx-8">✦ Beginner Friendly</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem/Solution -->
+    <div class="py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold leading-tight">
+                    Tired of <span class="text-red-500 line-through decoration-2">Guru Theories</span> That Never Work?
+                </h2>
+                <div class="space-y-4 text-gray-400 text-lg">
+                    <p>Most courses teach you <span class="text-white font-semibold">what</span> to do, but not <span class="text-gold font-semibold">exactly how</span> to do it.</p>
+                    <p>You've watched the YouTube videos. Bought the cheap ebooks. Tried the "hacks." But your bank account still looks the same.</p>
+                    <p class="text-white font-medium">That's because you need a blueprint, not just information.</p>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-8 space-y-6 border-l-4 border-gold">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">The Millionaire Mindset Difference</h3>
+                </div>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-300"><span class="text-white font-semibold">Exact scripts</span> for viral TikToks and Reels</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-300"><span class="text-white font-semibold">Daily action plans</span> that eliminate overwhelm</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-300"><span class="text-white font-semibold">Sales funnel templates</span> that convert</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-300"><span class="text-white font-semibold">Scaling roadmap</span> from $0 to $10K/month</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chapters -->
+    <div class="py-24 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm font-bold tracking-widest uppercase mb-4 block">Comprehensive Curriculum</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Everything You Need to <span class="gradient-text">Scale to $10K/Month</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="chapter-card glass-card rounded-xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Digital Products</h3>
+                    <p class="text-gray-400 text-sm">Create high-margin digital assets that sell while you sleep.</p>
+                </div>
+
+                <div class="chapter-card glass-card rounded-xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Affiliate Marketing</h3>
+                    <p class="text-gray-400 text-sm">Earn commissions without creating products.</p>
+                </div>
+
+                <div class="chapter-card glass-card rounded-xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">High-Ticket Freelancing</h3>
+                    <p class="text-gray-400 text-sm">Land $2K+ clients consistently.</p>
+                </div>
+
+                <div class="chapter-card glass-card rounded-xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">TikTok Growth</h3>
+                    <p class="text-gray-400 text-sm">Algorithm hacks to hit 10K followers in 30 days.</p>
+                </div>
+
+                <div class="chapter-card glass-card rounded-xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Instagram Niche Pages</h3>
+                    <p class="text-gray-400 text-sm">Build theme pages that print money.</p>
+                </div>
+
+                <div class="chapter-card glass-card rounded-xl p-6 hover-lift border-gold border-2 relative">
+                    <div class="absolute top-0 right-0 bg-gold text-black text-xs font-bold px-3 py-1 rounded-bl-lg">BONUS</div>
+                    <div class="w-12 h-12 bg-gold/20 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Daily Action Plans</h3>
+                    <p class="text-gray-400 text-sm">Exact daily schedules and viral content scripts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="premium-border rounded-3xl p-1">
+                <div class="bg-black rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                    
+                    <div class="text-center mb-12">
+                        <span class="inline-block px-4 py-1 rounded-full bg-red-600 text-white text-sm font-bold mb-4 animate-pulse">LIMITED TIME</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Get Everything for <span class="gradient-text">60% Off</span></h2>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 mb-12">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                                <span class="text-gray-400">Millionaire Mindset Blueprint</span>
+                                <span class="text-gray-500 line-through">$97</span>
+                            </div>
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                                <span class="text-gray-400">Viral Script Vault</span>
+                                <span class="text-gray-500 line-through">$47</span>
+                            </div>
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                                <span class="text-gray-400">Funnel Templates</span>
+                                <span class="text-gray-500 line-through">$97</span>
+                            </div>
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                                <span class="text-gray-400">30-Day Planner</span>
+                                <span class="text-gray-500 line-through">$47</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center items-center text-center p-6 bg-gold/10 rounded-2xl border border-gold/30">
+                            <div class="text-gray-400 mb-2">Total Value: <span class="line-through">$288</span></div>
+                            <div class="text-6xl font-bold text-white mb-2">$37</div>
+                            <div class="text-green-400 text-sm mb-6">One-time payment • Instant access</div>
+                            <button onclick="showPage('checkout')" class="btn-primary w-full py-4 rounded-full text-black font-bold text-lg uppercase tracking-wider">
+                                Get Instant Access
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center items-center gap-6 text-xs text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Secure Checkout
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            30-Day Guarantee
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            Instant Download
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-8 h-8 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded flex items-center justify-center">
+                    <span class="text-black font-bold text-sm">M</span>
+                </div>
+                <span class="font-serif text-lg font-bold text-white">MILLIONAIRE<span class="text-gold">MINDSET</span></span>
+            </div>
+            <div class="text-gray-500 text-sm">
+                © 2024 Millionaire Mindset. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</section>
+
+<!-- PAGE 2: CHECKOUT -->
+<section id="checkout" class="page-section pt-20 bg-gradient-to-b from-black to-gray-900 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Progress Steps -->
+        <div class="flex justify-center mb-12">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-gold text-black flex items-center justify-center font-bold text-sm">1</div>
+                    <span class="ml-2 text-gold font-medium">Information</span>
+                </div>
+                <div class="w-16 h-px bg-gray-700"></div>
+                <div class="flex items-center opacity-50">
+                    <div class="w-8 h-8 rounded-full border-2 border-gray-600 flex items-center justify-center font-bold text-sm">2</div>
+                    <span class="ml-2 text-gray-400 font-medium">Download</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Payment Form -->
+            <div class="space-y-6">
+                <div class="glass-card rounded-2xl p-8">
+                    <h2 class="font-serif text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center text-sm">1</span>
+                        Contact Information
+                    </h2>
+                    
+                    <form id="payment-form" class="space-y-6" onsubmit="processPayment(event)">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
+                            <input type="email" id="email" required 
+                                class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                                placeholder="your@email.com">
+                            <p class="mt-1 text-xs text-gray-500">We'll send your download link here</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">First Name *</label>
+                                <input type="text" id="first-name" required 
+                                    class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                                    placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Last Name *</label>
+                                <input type="text" id="last-name" required 
+                                    class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                                    placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-white/10 my-6"></div>
+
+                        <h2 class="font-serif text-2xl font-bold mb-6 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center text-sm">2</span>
+                            Payment Method
+                        </h2>
+
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-4 p-4 rounded-xl border border-gold bg-gold/10 cursor-pointer">
+                                <input type="radio" name="payment" value="card" checked class="w-5 h-5 text-gold">
+                                <div class="flex-grow">
+                                    <div class="font-semibold text-white">Credit/Debit Card</div>
+                                    <div class="text-xs text-gray-400">Visa, Mastercard, Amex</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <div class="w-10 h-6 bg-white/10 rounded"></div>
+                                    <div class="w-10 h-6 bg-white/10 rounded"></div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-4 p-4 rounded-xl border border-white/10 hover:border-white/30 cursor-pointer transition-colors">
+                                <input type="radio" name="payment" value="paypal" class="w-5 h-5 text-gold">
+                                <div class="flex-grow">
+                                    <div class="font-semibold text-white">PayPal</div>
+                                    <div class="text-xs text-gray-400">Pay with your PayPal account</div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Card Fields (shown when card selected) -->
+                        <div id="card-fields" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Card Number *</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" 
+                                    class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                                    maxlength="19">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Expiry *</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY" 
+                                        class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                                        maxlength="5">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">CVC *</label>
+                                    <input type="text" id="cvc" placeholder="123" 
+                                        class="input-field w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                                        maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 pt-4">
+                            <input type="checkbox" id="terms" required 
+                                class="mt-1 w-5 h-5 rounded border-gray-600 text-gold focus:ring-gold bg-transparent">
+                            <label for="terms" class="text-sm text-gray-400">
+                                I agree to the Terms of Service and Privacy Policy. I understand this is a digital product.
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submit-button" 
+                            class="btn-primary w-full py-4 rounded-full text-black font-bold text-lg uppercase tracking-wider flex items-center justify-center gap-3">
+                            <span id="button-text">Complete Purchase — $37</span>
+                            <div id="spinner" class="loading-spinner hidden"></div>
+                        </button>
+
+                        <div class="flex items-center justify-center gap-6 pt-4 border-t border-white/10">
+                            <div class="flex items-center gap-2 text-xs text-gray-500">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                SSL Secured
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-gray-500">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                256-bit Encryption
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:sticky lg:top-24 h-fit space-y-6">
+                <div class="glass-card rounded-2xl p-8 border-gold/30 border">
+                    <h3 class="font-serif text-xl font-bold mb-6">Order Summary</h3>
+                    
+                    <div class="flex gap-4 p-4 rounded-lg bg-white/5 mb-4">
+                        <div class="w-20 h-24 bg-gradient-to-br from-gray-800 to-black rounded-lg flex items-center justify-center border border-gold/30 flex-shrink-0 text-2xl">
+                            📘
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-white mb-1">Millionaire Mindset Blueprint</h4>
+                            <p class="text-sm text-gray-400 mb-2">Premium Digital Ebook + All Bonuses</p>
+                            <div class="flex items-center gap-2 text-xs text-gold">
+                                <span class="bg-gold/10 px-2 py-1 rounded">PDF</span>
+                                <span class="bg-gold/10 px-2 py-1 rounded">Instant</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-gray-500 line-through text-sm">$97.00</div>
+                            <div class="text-xl font-bold text-white">$37.00</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-6 text-sm">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Subtotal</span>
+                            <span>$191.00</span>
+                        </div>
+                        <div class="flex justify-between text-green-400">
+                            <span>Discount</span>
+                            <span>-$154.00</span>
+                        </div>
+                    </div>
+
+                    <div class="h-px bg-white/10 my-4"></div>
+
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-lg font-bold">Total</span>
+                        <div class="text-right">
+                            <div class="text-sm text-gray-500">USD</div>
+                            <div class="text-3xl font-bold text-gold">$37.00</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-4 flex items-start gap-3">
+                        <svg class="w-10 h-10 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-green-400 mb-1">30-Day Money Back Guarantee</h4>
+                            <p class="text-sm text-gray-400">Not satisfied? Email us for a full refund.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 3: SUCCESS/DOWNLOAD -->
+<section id="success" class="page-section min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-black to-gray-900">
+    <div class="max-w-2xl w-full">
+        <div class="text-center mb-8">
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+            
+            <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4">
+                Welcome to the <span class="gradient-text">Inner Circle</span>
+            </h1>
+            <p class="text-gray-400 text-lg mb-2">Your payment was successful!</p>
+            <p class="text-gold font-semibold" id="success-email"></p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-8 mb-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold font-serif">Your Downloads</h2>
+                <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full">Available Now</span>
+            </div>
+
+            <div class="space-y-4">
+                <div class="file-card glass-card rounded-xl p-4 flex items-center gap-4 border border-white/10 cursor-pointer group" onclick="downloadFile('millionaire-mindset-blueprint.pdf')">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-500/20 to-yellow-600/20 rounded-lg flex items-center justify-center relative">
+                        <div class="pulse-ring absolute inset-0"></div>
+                        <svg class="w-7 h-7 text-gold relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-white group-hover:text-gold transition-colors">Millionaire Mindset Blueprint</h3>
+                        <p class="text-sm text-gray-400">Main Ebook (PDF, 45 pages)</p>
+                    </div>
+                    <button class="btn-primary px-4 py-2 rounded-full text-black font-semibold text-sm flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+
+                <div class="file-card glass-card rounded-xl p-4 flex items-center gap-4 border border-white/10 cursor-pointer group" onclick="downloadFile('viral-script-vault.pdf')">
+                    <div class="w-14 h-14 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-white group-hover:text-purple-400 transition-colors">Viral Script Vault</h3>
+                        <p class="text-sm text-gray-400">50+ Copy-Paste Hooks (PDF)</p>
+                    </div>
+                    <button class="bg-purple-500 hover:bg-purple-600 px-4 py-2 rounded-full text-white font-semibold text-sm transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+
+                <div class="file-card glass-card rounded-xl p-4 flex items-center gap-4 border border-white/10 cursor-pointer group" onclick="downloadFile('funnel-templates.zip')">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-white group-hover:text-blue-400 transition-colors">Funnel Templates</h3>
+                        <p class="text-sm text-gray-400">Landing Page Templates (ZIP)</p>
+                    </div>
+                    <button class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-full text-white font-semibold text-sm transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+
+                <div class="file-card glass-card rounded-xl p-4 flex items-center gap-4 border border-white/10 cursor-pointer group" onclick="downloadFile('30-day-planner.pdf')">
+                    <div class="w-14 h-14 bg-green-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-white group-hover:text-green-400 transition-colors">30-Day Action Planner</h3>
+                        <p class="text-sm text-gray-400">Daily Checklist (PDF)</p>
+                    </div>
+                    <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-full text-white font-semibold text-sm transition-colors flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                <p class="text-sm text-gray-300">
+                    <span class="text-gold font-semibold">Important:</span> These links expire in 30 days. Download all files immediately. A copy has also been emailed to you.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button onclick="showPage('landing')" class="text-gray-400 hover:text-white transition-colors text-sm">
+                ← Back to Homepage
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Page Navigation
+    function showPage(pageName) {
+        // Hide all pages
+        document.querySelectorAll('.page-section').forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        // Show selected page
+        document.getElementById(pageName).classList.add('active');
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+        
+        // Special animations for success page
+        if (pageName === 'success') {
+            triggerConfetti();
+        }
+    }
+
+    // Payment Processing
+    function processPayment(event) {
+        event.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const firstName = document.getElementById('first-name').value;
+        const submitBtn = document.getElementById('submit-button');
+        const spinner = document.getElementById('spinner');
+        const buttonText = document.getElementById('button-text');
+        
+        // Show loading state
+        submitBtn.disabled = true;
+        spinner.classList.remove('hidden');
+        buttonText.textContent = 'Processing...';
+        
+        // Simulate payment processing (2 seconds)
+        setTimeout(() => {
+            // Store customer data
+            localStorage.setItem('customerEmail', email);
+            localStorage.setItem('customerName', firstName);
+            
+            // Update success page with email
+            document.getElementById('success-email').textContent = `A copy has been sent to ${email}`;
+            
+            // Send to success page
+            showPage('success');
+            
+            // Reset button
+            submitBtn.disabled = false;
+            spinner.classList.add('hidden');
+            buttonText.textContent = 'Complete Purchase — $37';
+            
+            // In real implementation, you would:
+            // 1. Send payment to Stripe/PayPal
+            // 2. Store order in database
+            // 3. Send email with download links via EmailJS or backend
+            // 4. Then redirect to success
+            
+        }, 2000);
+    }
+
+    // Confetti Animation
+    function triggerConfetti() {
+        const duration = 3 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+        const random = (min, max) => Math.random() * (max - min) + min;
+
+        const interval = setInterval(function() {
+            const timeLeft = animationEnd - Date.now();
+
+            if (timeLeft <= 0) {
+                return clearInterval(interval);
+            }
+
+            const particleCount = 50 * (timeLeft / duration);
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+        }, 250);
+    }
+
+    // Download Handler
+    function downloadFile(filename) {
+        // In production, replace these with actual file URLs
+        const files = {
+            'millionaire-mindset-blueprint.pdf': 'https://your-domain.com/files/blueprint.pdf',
+            'viral-script-vault.pdf': 'https://your-domain.com/files/scripts.pdf',
+            'funnel-templates.zip': 'https://your-domain.com/files/templates.zip',
+            '30-day-planner.pdf': 'https://your-domain.com/files/planner.pdf'
+        };
+        
+        // Show notification
+        const notification = document.createElement('div');
+        notification.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center gap-2 animate-bounce';
+        notification.innerHTML = `
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            Download started for ${filename}
+        `;
+        document.body.appendChild(notification);
+        
+        // Simulate download start
+        setTimeout(() => {
+            notification.remove();
+            // window.open(files[filename], '_blank'); // Uncomment for real files
+        }, 2000);
+    }
+
+    // Format card number input
+    document.getElementById('card-number')?.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+        let formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+        e.target.value = formattedValue;
+    });
+
+    // Format expiry date
+    document.getElementById('expiry')?.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length >= 2) {
+            value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        }
+        e.target.value = value;
+    });
+
+    // GSAP Animations for Landing Page
+    if (typeof gsap !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate elements on scroll
+        gsap.from(".chapter-card", {
+            scrollTrigger: {
+                trigger: "#landing",
+                start: "top 80%",
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out"
+        });
+    }
+
+    // Prevent leaving success page accidentally
+    window.addEventListener('beforeunload', (e) => {
+        if (document.getElementById('success').classList.contains('active')) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+</script>
